@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Jobs - Jai Matha Di Anodising</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #d4af37;
+            --dark: #1a1a1a;
+        }
+        body {
+            background: linear-gradient(135deg, var(--dark), #2d2d2d);
+            font-family: 'Segoe UI', sans-serif;
+            min-height: 100vh;
+        }
+        .navbar {
+            background: linear-gradient(90deg, var(--dark), #111);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
+            border-bottom: 3px solid var(--primary);
+        }
+        .navbar-brand {
+            font-weight: 900;
+            color: var(--primary) !important;
+            font-size: 1.8rem;
+        }
+        .container-main {
+            margin-top: 30px;
+            margin-bottom: 30px;
+        }
+        .card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
+            margin-bottom: 25px;
+            background: white;
+        }
+        .card-header {
+            background: linear-gradient(90deg, var(--dark), #333);
+            color: var(--primary);
+            border-radius: 12px 12px 0 0;
+            padding: 20px;
+            border-bottom: 3px solid var(--primary);
+            font-weight: 700;
+        }
+        .table thead th {
+            background: linear-gradient(90deg, var(--dark), #333);
+            color: var(--primary);
+            border: none;
+            font-weight: 700;
+        }
+        .badge-status {
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        .badge-confirmed { background: #d4edda; color: #155724; }
+        .badge-pending { background: #fff3cd; color: #856404; }
+        .badge-completed { background: #cfe2ff; color: #084298; }
+        .badge-invoiced { background: #d1ecf1; color: #0c5460; }
+        .btn-primary {
+            background: linear-gradient(90deg, var(--primary), #c9a326);
+            border: none;
+            color: black;
+            font-weight: 600;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(90deg, #c9a326, var(--primary));
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-dark sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/"><i class="fas fa-crown"></i> Jai Matha Di (JMD)</a>
+            <span class="navbar-text text-light">All Jobs</span>
+        </div>
+    </nav>
+
+    <div class="container-fluid container-main">
+        <div class="card">
+            <div class="card-header">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0"><i class="fas fa-list"></i> Job Management</h5>
+                    <a href="/billing/" class="btn btn-primary btn-sm">
+                        <i class="fas fa-plus"></i> Create New Job
+                    </a>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Job Number</th>
+                                <th>Customer</th>
+                                <th>Items</th>
+                                <th>Status</th>
+                                <th>Total Cost</th>
+                                <th>Created</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if jobs %}
+                                {% for job in jobs %}
+                                    <tr>
+                                        <td><strong>{{ job.job_number }}</strong></td>
+                                        <td>{{ job.customer.name }}</td>
+                                        <td><span class="badge bg-info">{{ job.items.count }} items</span></td>
+                                        <td>
+                                            <span class="badge-status badge-{{ job.status }}">
+                                                {{ job.get_status_display }}
+                                            </span>
+                                        </td>
+                                        <td><strong>₹{{ job.get_total_cost|floatformat:2 }}</strong></td>
+                                        <td>{{ job.created_at|date:"d M Y" }}</td>
+                                        <td>
+                                            <a href="/jobs/{{ job.id }}/" class="btn btn-sm btn-outline-primary" title="View Details">
+                                                <i class="fas fa-eye"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr>
+                                    <td colspan="7" class="text-center text-muted py-5">
+                                        <i class="fas fa-inbox"></i> No jobs found
+                                    </td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+/* Main Stylesheet */
+
+:root {
+    --primary-color: #2c3e50;
+    --secondary-color: #3498db;
+    --success-color: #27ae60;
+    --warning-color: #f39c12;
+    --danger-color: #e74c3c;
+    --light-gray: #ecf0f1;
+    --dark-gray: #34495e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--light-gray);
+    color: #333;
+}
+
+/* Utility Classes */
+.container-fluid {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-muted {
+    color: #7f8c8d;
+}
+
+.text-danger {
+    color: var(--danger-color);
+}
+
+.text-success {
+    color: var(--success-color);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .col-md-2,
+    .col-md-3,
+    .col-md-4,
+    .col-md-8,
+    .col-md-10,
+    .col-md-12 {
+        width: 100%;
+    }
+    
+    .sidebar {
+        display: flex;
+        flex-wrap: wrap;
+    }
+    
+    .sidebar a {
+        flex: 1;
+        min-width: 100px;
+        border: none;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+}
+
+/* Print Styles */
+@media print {
+    .navbar,
+    .sidebar,
+    .btn,
+    .footer {
+        display: none;
+    }
+    
+    .content {
+        padding: 0;
+    }
+}

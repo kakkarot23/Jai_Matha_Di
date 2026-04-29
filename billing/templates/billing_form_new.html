@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Billing System - Jai Matha Di (JMD) Anodising</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css">
+    <style>
+        :root {
+            --primary: #d4af37;
+            --dark: #1a1a1a;
+            --light: #f8f9fa;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--dark), #2d2d2d);
+            color: #333;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+        }
+        
+        /* Navbar Styling */
+        .navbar {
+            background: linear-gradient(90deg, var(--dark), #111);
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.3);
+            border-bottom: 3px solid var(--primary);
+            padding: 1rem 0;
+        }
+        
+        .navbar-brand {
+            font-weight: 900;
+            color: var(--primary) !important;
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+        }
+        
+        .navbar-brand i {
+            margin-right: 8px;
+        }
+        
+        /* Main Container */
+        .main-container {
+            margin-top: 30px;
+            margin-bottom: 30px;
+        }
+        
+        /* Card Styling */
+        .card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
+            margin-bottom: 25px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        .card:hover {
+            box-shadow: 0 8px 35px rgba(212, 175, 55, 0.2);
+        }
+        
+        .card-header {
+            background: linear-gradient(90deg, var(--dark), #333);
+            color: var(--primary);
+            padding: 25px;
+            border-bottom: 3px solid var(--primary);
+        }
+        
+        .card-header h4,
+        .card-header h5 {
+            margin: 0;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .card-body {
+            padding: 25px;
+        }
+        
+        /* Form Elements */
+        .form-label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .required::after {
+            content: "*";
+            color: var(--danger);
+            font-weight: bold;
+        }
+        
+        .form-control,
+        .form-select,
+        .select2-container--default .select2-selection--single {
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 10px 12px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.2rem rgba(212, 175, 55, 0.25);
+        }
+        
+        /* Item Row Styling */
+        .item-row {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--primary);
+            transition: all 0.3s ease;
+        }
+        
+        .item-row:hover {
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.15);
+        }
+        
+        /* Cost Breakdown */
+        .cost-breakdown {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+            border: 1px solid #dee2e6;
+        }
+        
+        .cost-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #dee2e6;
+            font-size: 0.95rem;
+        }
+        
+        .cost-row:last-child {
+            border-bottom: none;
+        }
+        
+        .cost-label {
+            font-weight: 500;
+            color: #555;
+        }
+        
+        .cost-value {
+            font-weight: 700;
+            color: var(--primary);
+            min-width: 120px;
+            text-align: right;
+        }
+        
+        .cost-row.total-cost {
+            padding-top: 15px;
+            padding-bottom: 15px;
+            border-top: 2px solid var(--primary);
+            font-size: 1.1rem;
+        }
+        
+        .cost-row.total-cost .cost-label {
+            color: #333;
+            font-weight: 700;
+        }
+        
+        .cost-row.total-cost .cost-value {
+            font-size: 1.2rem;
+        }
+        
+        /* Summary Section */
+        .total-section {
+            background: linear-gradient(90deg, var(--dark), #333);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-top: 25px;
+        }
+        
+        .total-amount {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--primary);
+            text-align: right;
+            line-height: 1;
+        }
+        
+        .summary-label {
+            font-size: 0.95rem;
+            color: #ccc;
+            margin-bottom: 5px;
+        }
+        
+        /* Buttons */
+        .btn {
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(90deg, var(--primary), #c9a326);
+            border: none;
+            color: black;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(90deg, #c9a326, var(--primary));
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+        }
+        
+        .btn-primary:disabled {
+            opacity: 0.6;
+            transform: none;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            border: none;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+            transform: translateY(-3px);
+        }
+        
+        .btn-danger {
+            background: #dc3545;
+            border: none;
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background: #c82333;
+        }
+        
+        .btn-success {
+            background: var(--success);
+            border: none;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: #218838;
+        }
+        
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 0.85rem;
+        }
+        
+        /* Badges */
+        .badge-custom {
+            background: var(--primary);
+            color: black;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+        
+        /* Table */
+        .table-summary {
+            margin-top: 20px;
+            font-size: 0.95rem;
+        }
+        
+        .table-summary th {
+            background: linear-gradient(90deg, var(--dark), #333);
+            color: var(--primary);
+            border: none;
+            font-weight: 700;
+            padding: 15px;
+        }
+        
+        .table-summary td {
+            vertical-align: middle;
+            padding: 12px 15px;
+            border-color: #dee2e6;
+        }
+        
+        .table-summary tbody tr:hover {
+            background: #f8f9fa;
+        }
+        
+        /* Calculations Section */
+        .calc-section {
+            background: #f0f8ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 12px;
+            border-left: 3px solid #2196F3;
+        }
+        
+        .calc-field {
+            margin-bottom: 12px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            align-items: end;
+        }
+        
+        .calc-field label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #333;
+        }
+        
+        .calc-field input {
+            padding: 8px;
+            border: 1px solid #2196F3;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+        
+        .calc-button {
+            grid-column: 1 / -1;
+        }
+        
+        /* Loading Spinner */
+        .loading-spinner {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .loading-spinner.show {
+            display: block;
+        }
+        
+        /* Alerts */
+        .alert {
+            border-radius: 8px;
+            border: none;
+            font-weight: 500;
+        }
+        
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+        
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .total-amount {
+                font-size: 1.8rem;
+            }
+            
+            .btn {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+        }
+        
+        /* Animation */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .item-row {
+            animation: slideIn 0.3s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-dark sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/"><i class="fas fa-crown"></i> Jai Matha Di (JMD) Billing System</a>
+            <span class="navbar-text text-light">
+                <i class="fas fa-briefcase"></i> Advanced Billing & Quotation Engine
+            </span>
+        </div>
+    </nav>
+
+    <div class="container-fluid main-container">
+        <form id="billingForm" class="needs-validation" novalidate>
+            {% csrf_token %}
+            
+            <!-- Header Section -->
+            <div class="card">
+                <div class="card-header">
+                    <h4><i class="fas fa-file-invoice-dollar"></i> Create Professional Quote / Invoice</h4>
+                </div>
+            </div>
+
+            <!-- Customer Information Section -->
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-users"></i> Customer Information</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label required">Select Customer</label>
+                            <select class="form-select" id="customerSelect" required>
+                                <option value="">-- Select a Customer --</option>
+                                {% for customer in customers %}
+                                    <option value="{{ customer.id }}" data-gst="{{ customer.gst_number }}">
+                                        {{ customer.name }} ({{ customer.phone }})
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">GST Number</label>
+                            <input type="text" class="form-control" id="gstNumber" readonly>
+                        </div>
+                    </div>
+                    <div class="row g-3 mt-2">
+                        <div class="col-md-6">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="customerEmail" readonly>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Phone</label>
+                            <input type="text" class="form-control" id="customerPhone" readonly>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Job Details Section -->
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-briefcase"></i> Job / Quote Details</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Job/Quote Number</label>
+                            <input type="text" class="form-control" id="jobNumber" placeholder="e.g., QT-001">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Date</label>
+                            <input type="date" class="form-control" id="jobDate" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Due Date</label>
+                            <input type="date" class="form-control" id="dueDate">
+                        </div>
+                    </div>
+                    <div class="row g-3 mt-2">
+                        <div class="col-12">
+                            <label class="form-label">Job Description</label>
+                            <textarea class="form-control" id="jobDescription" rows="2" placeholder="Enter job description..."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Items Section -->
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-cube"></i> Job Items / Parts</h5>
+                </div>
+                <div class="card-body">
+                    <div id="itemsContainer"></div>
+                    <button type="button" class="btn btn-success" id="addItemBtn">
+                        <i class="fas fa-plus-circle"></i> Add New Item
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bill Summary Section -->
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-calculator"></i> Itemized Breakdown</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-summary">
+                            <thead>
+                                <tr>
+                                    <th>Material / Part</th>
+                                    <th>Area (sq.ft)</th>
+                                    <th>Quantity</th>
+                                    <th>Base Cost</th>
+                                    <th>Additional Charges</th>
+                                    <th>Item Total</th>
+                                </tr>
+                            </thead>
+                            <tbody id="summaryTable">
+                                <tr>
+                                    <td colspan="6" class="text-center text-muted py-3">No items added yet</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Cost Breakdown Summary -->
+                    <div class="total-section">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="cost-row">
+                                    <span class="cost-label">Subtotal:</span>
+                                    <span class="cost-value">₹<span id="subtotal">0.00</span></span>
+                                </div>
+                                <div class="cost-row">
+                                    <span class="cost-label">GST (18%):</span>
+                                    <span class="cost-value">₹<span id="gstAmount">0.00</span></span>
+                                </div>
+                                <div class="cost-row">
+                                    <span class="cost-label">Discount:</span>
+                                    <span class="cost-value">₹<span id="discountAmount">0.00</span></span>
+                                </div>
+                                <div class="cost-row" style="border-bottom: 2px solid var(--primary) !important; padding: 15px 0;">
+                                    <span class="cost-label" style="font-size: 1.1rem;">Net Amount:</span>
+                                    <span class="cost-value" style="font-size: 1.2rem;">₹<span id="netAmount">0.00</span></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6 d-flex align-items: center justify-content-end">
+                                <div>
+                                    <div class="summary-label">Total Amount Due</div>
+                                    <div class="total-amount">₹<span id="totalAmount">0.00</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Options Section -->
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-cog"></i> Additional Options</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Discount Amount (%)</label>
+                            <input type="number" class="form-control" id="discountPercent" value="0" step="0.1" min="0">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Wastage Factor (%)</label>
+                            <input type="number" class="form-control" id="wastagePercent" value="5" step="0.1" min="0">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Transport/Handling (₹)</label>
+                            <input type="number" class="form-control" id="transportCharge" value="0" step="1" min="0">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="row g-2 my-4">
+                <div class="col-md-6">
+                    <button type="button" class="btn btn-primary btn-lg w-100" id="saveBillBtn">
+                        <i class="fas fa-save"></i> Save & Generate Invoice
+                    </button>
+                </div>
+                <div class="col-md-3">
+                    <button type="button" class="btn btn-success btn-lg w-100" id="generatePdfBtn">
+                        <i class="fas fa-file-pdf"></i> Preview PDF
+                    </button>
+                </div>
+                <div class="col-md-3">
+                    <button type="reset" class="btn btn-secondary btn-lg w-100">
+                        <i class="fas fa-redo"></i> Clear Form
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Item Template (Hidden) -->
+    <template id="itemTemplate">
+        <div class="item-row" data-item-index="0">
+            <div class="row g-3 mb-3">
+                <div class="col-md-3">
+                    <label class="form-label required">Material / Part</label>
+                    <select class="form-select itemMaterial" required>
+                        <option value="">-- Select --</option>
+                        {% for item in items %}
+                            <option value="{{ item.id }}">{{ item.name }} ({{ item.unit }})</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">Length (ft)</label>
+                    <input type="number" class="form-control itemLength" step="0.01" placeholder="0">
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">Width (ft)</label>
+                    <input type="number" class="form-control itemWidth" step="0.01" placeholder="0">
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">Height (ft)</label>
+                    <input type="number" class="form-control itemHeight" step="0.01" placeholder="optional">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Quantity <span class="badge badge-custom">Auto</span></label>
+                    <input type="number" class="form-control itemQuantity" value="1" step="0.01" min="1">
+                </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-md-2">
+                    <label class="form-label required">Anodising Type</label>
+                    <select class="form-select itemAnodising" required>
+                        <option value="">-- Select --</option>
+                        {% for at in anodising_types %}
+                            <option value="{{ at.id }}" data-rate="{{ at.base_rate }}">
+                                {{ at.get_name_display }} - ₹{{ at.base_rate }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">Thickness</label>
+                    <select class="form-select itemThickness">
+                        <option value="">-- Select --</option>
+                        {% for t in thickness_levels %}
+                            <option value="{{ t.id }}" data-multiplier="{{ t.multiplier }}">
+                                {{ t.micron }}µ (x{{ t.multiplier }})
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">Color/Finish</label>
+                    <select class="form-select itemColor">
+                        <option value="">-- None --</option>
+                        {% for c in colors %}
+                            <option value="{{ c.id }}" data-rate="{{ c.rate }}">
+                                {{ c.get_name_display }} - ₹{{ c.rate }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Process Charges</label>
+                    <select class="form-select itemProcesses" multiple>
+                        {% for pc in process_charges %}
+                            <option value="{{ pc.id }}" data-rate="{{ pc.rate }}" data-per-area="{{ pc.is_per_area }}">
+                                {{ pc.name }} - ₹{{ pc.rate }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">Area (sq.ft)</label>
+                    <input type="text" class="form-control itemArea" readonly style="background: #e9ecef;">
+                </div>
+            </div>
+
+            <!-- Cost Breakdown -->
+            <div class="cost-breakdown">
+                <div class="cost-row">
+                    <span class="cost-label"><strong>Base Cost:</strong></span>
+                    <span class="cost-value">₹<span class="itemBaseCost">0.00</span></span>
+                </div>
+                <div class="cost-row">
+                    <span class="cost-label">Thickness Adjustment:</span>
+                    <span class="cost-value">₹<span class="itemThicknessCost">0.00</span></span>
+                </div>
+                <div class="cost-row">
+                    <span class="cost-label">Color/Finish:</span>
+                    <span class="cost-value">₹<span class="itemColorCost">0.00</span></span>
+                </div>
+                <div class="cost-row">
+                    <span class="cost-label">Process Charges:</span>
+                    <span class="cost-value">₹<span class="itemProcessCost">0.00</span></span>
+                </div>
+                <div class="cost-row total-cost">
+                    <span class="cost-label">Item Total:</span>
+                    <span class="cost-value">₹<span class="itemTotal">0.00</span></span>
+                </div>
+            </div>
+
+            <div class="mt-3">
+                <button type="button" class="btn btn-danger btn-sm removeItemBtn">
+                    <i class="fas fa-trash-alt"></i> Remove Item
+                </button>
+                <span class="ms-3 text-muted small" style="display:none;" id="itemNotes"></span>
+            </div>
+        </div>
+    </template>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script>
+        // Initialize
+        document.getElementById('jobDate').valueAsDate = new Date();
+        
+        let itemCount = 0;
+        const items = {};
+        
+        // Customer Selection
+        $('#customerSelect').change(function() {
+            const customerId = $(this).val();
+            if (customerId) {
+                $.get('/api/get-customer-details/?customer_id=' + customerId, function(data) {
+                    $('#gstNumber').val(data.gst_number || 'N/A');
+                    $('#customerEmail').val(data.email || 'N/A');
+                    $('#customerPhone').val(data.phone || 'N/A');
+                    updateSummary();
+                });
+            }
+        });
+        
+        // Add Item
+        $('#addItemBtn').click(function() {
+            itemCount++;
+            const template = document.getElementById('itemTemplate');
+            const clone = template.content.cloneNode(true);
+            const itemRow = clone.querySelector('.item-row');
+            itemRow.setAttribute('data-item-index', itemCount);
+            
+            $('#itemsContainer').append(clone);
+            attachItemHandlers(itemCount);
+            $(itemRow).find('.itemMaterial').focus();
+        });
+        
+        function attachItemHandlers(itemIndex) {
+            const $itemRow = $(`[data-item-index="${itemIndex}"]`);
+            
+            // Calculate area and cost on change
+            $itemRow.find('.itemLength, .itemWidth, .itemQuantity, .itemAnodising, .itemThickness, .itemColor, .itemProcesses')
+                .change(function() {
+                    calculateItemCost(itemIndex);
+                });
+            
+            // Remove Item
+            $itemRow.find('.removeItemBtn').click(function(e) {
+                e.preventDefault();
+                $itemRow.remove();
+                delete items[itemIndex];
+                updateSummary();
+            });
+        }
+        
+        function calculateItemCost(itemIndex) {
+            const $itemRow = $(`[data-item-index="${itemIndex}"]`);
+            
+            const length = parseFloat($itemRow.find('.itemLength').val()) || 0;
+            const width = parseFloat($itemRow.find('.itemWidth').val()) || 0;
+            const quantity = parseFloat($itemRow.find('.itemQuantity').val()) || 1;
+            
+            const area = length * width * quantity;
+            $itemRow.find('.itemArea').val(area > 0 ? area.toFixed(2) : '0.00');
+            
+            const anodisingId = $itemRow.find('.itemAnodising').val();
+            if (!anodisingId) {
+                resetItemCosts(itemIndex);
+                return;
+            }
+            
+            // Base cost
+            const anodisingRate = parseFloat($itemRow.find('.itemAnodising option:selected').data('rate')) || 0;
+            const baseCost = anodisingRate * area;
+            
+            // Thickness
+            const thicknessMultiplier = parseFloat($itemRow.find('.itemThickness option:selected').data('multiplier')) || 1;
+            const thicknessCost = baseCost * (thicknessMultiplier - 1);
+            
+            // Color
+            const colorRate = parseFloat($itemRow.find('.itemColor option:selected').data('rate')) || 0;
+            const colorCost = colorRate * area;
+            
+            // Process charges
+            let processCost = 0;
+            $itemRow.find('.itemProcesses option:selected').each(function() {
+                processCost += parseFloat($(this).data('rate')) || 0;
+            });
+            
+            const totalCost = baseCost + thicknessCost + colorCost + processCost;
+            
+            // Update display
+            $itemRow.find('.itemBaseCost').text(baseCost.toFixed(2));
+            $itemRow.find('.itemThicknessCost').text(thicknessCost.toFixed(2));
+            $itemRow.find('.itemColorCost').text(colorCost.toFixed(2));
+            $itemRow.find('.itemProcessCost').text(processCost.toFixed(2));
+            $itemRow.find('.itemTotal').text(totalCost.toFixed(2));
+            
+            items[itemIndex] = {
+                index: itemIndex,
+                material: $itemRow.find('.itemMaterial').find('option:selected').text(),
+                area: area,
+                quantity: quantity,
+                baseCost: baseCost,
+                thicknessCost: thicknessCost,
+                colorCost: colorCost,
+                processCost: processCost,
+                totalCost: totalCost
+            };
+            
+            updateSummary();
+        }
+        
+        function resetItemCosts(itemIndex) {
+            const $itemRow = $(`[data-item-index="${itemIndex}"]`);
+            $itemRow.find('.itemBaseCost, .itemThicknessCost, .itemColorCost, .itemProcessCost, .itemTotal').text('0.00');
+            delete items[itemIndex];
+            updateSummary();
+        }
+        
+        function updateSummary() {
+            let subtotal = 0;
+            let summaryHtml = '';
+            
+            Object.values(items).forEach(item => {
+                if (item.totalCost) {
+                    subtotal += item.totalCost;
+                    summaryHtml += `
+                        <tr>
+                            <td>${item.material}</td>
+                            <td>${item.area.toFixed(2)}</td>
+                            <td>${item.quantity.toFixed(2)}</td>
+                            <td>₹${item.baseCost.toFixed(2)}</td>
+                            <td>₹${(item.thicknessCost + item.colorCost + item.processCost).toFixed(2)}</td>
+                            <td><strong>₹${item.totalCost.toFixed(2)}</strong></td>
+                        </tr>
+                    `;
+                }
+            });
+            
+            if (summaryHtml === '') {
+                summaryHtml = '<tr><td colspan="6" class="text-center text-muted py-3">No items added yet</td></tr>';
+            }
+            
+            $('#summaryTable').html(summaryHtml);
+            
+            // Calculate totals
+            const hasGST = $('#gstNumber').val() && $('#gstNumber').val() !== 'N/A' ? 18 : 0;
+            const discountPercent = parseFloat($('#discountPercent').val()) || 0;
+            const wastagePercent = parseFloat($('#wastagePercent').val()) || 0;
+            
+            const wastageAmount = subtotal * (wastagePercent / 100);
+            const subtotalWithWastage = subtotal + wastageAmount;
+            const discountAmount = subtotalWithWastage * (discountPercent / 100);
+            const netAmount = subtotalWithWastage - discountAmount;
+            const gstAmount = netAmount * (hasGST / 100);
+            const transportCharge = parseFloat($('#transportCharge').val()) || 0;
+            const totalAmount = netAmount + gstAmount + transportCharge;
+            
+            $('#subtotal').text(subtotal.toFixed(2));
+            $('#gstAmount').text(gstAmount.toFixed(2));
+            $('#discountAmount').text(discountAmount.toFixed(2));
+            $('#netAmount').text(netAmount.toFixed(2));
+            $('#totalAmount').text(totalAmount.toFixed(2));
+        }
+        
+        // Update on discount/wastage changes
+        $('#discountPercent, #wastagePercent, #transportCharge').change(updateSummary);
+        
+        // Save Bill
+        $('#saveBillBtn').click(function() {
+            if (!$('#customerSelect').val()) {
+                alert('Please select a customer');
+                return;
+            }
+            if (Object.keys(items).length === 0) {
+                alert('Please add at least one item');
+                return;
+            }
+            
+            $(this).prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-2"></span>Creating invoice...');
+            
+            const jobData = {
+                customer: $('#customerSelect').val(),
+                job_number: $('#jobNumber').val() || 'JOB-' + Date.now(),
+                date: $('#jobDate').val(),
+                due_date: $('#dueDate').val() || null,
+                description: $('#jobDescription').val(),
+                status: 'confirmed'
+            };
+            
+            $.ajax({
+                url: '/api/jobs/',
+                type: 'POST',
+                contentType: 'application/json',
+                headers: {'X-CSRFToken': $('[name=csrfmiddlewaretoken]').val()},
+                data: JSON.stringify(jobData),
+                success: function(job) {
+                    addItemsToJob(job.id);
+                },
+                error: function(err) {
+                    alert('Error: ' + (err.responseJSON?.detail || 'Unknown error'));
+                    $('#saveBillBtn').prop('disabled', false).html('<i class="fas fa-save"></i> Save & Generate Invoice');
+                }
+            });
+        });
+        
+        function addItemsToJob(jobId) {
+            let completed = 0;
+            const total = Object.keys(items).length;
+            
+            Object.values(items).forEach(item => {
+                if (item.totalCost) {
+                    const $itemRow = $(`[data-item-index="${item.index}"]`);
+                    
+                    const itemData = {
+                        job: jobId,
+                        item: parseInt($itemRow.find('.itemMaterial').val()),
+                        anodising_type: parseInt($itemRow.find('.itemAnodising').val()),
+                        thickness: $itemRow.find('.itemThickness').val() || null,
+                        color: $itemRow.find('.itemColor').val() || null,
+                        length: parseFloat($itemRow.find('.itemLength').val()) || 0,
+                        width: parseFloat($itemRow.find('.itemWidth').val()) || 0,
+                        height: parseFloat($itemRow.find('.itemHeight').val()) || null,
+                        quantity: parseFloat($itemRow.find('.itemQuantity').val()) || 1,
+                        shape: 'custom'
+                    };
+                    
+                    $.ajax({
+                        url: '/api/job-items/',
+                        type: 'POST',
+                        contentType: 'application/json',
+                        headers: {'X-CSRFToken': $('[name=csrfmiddlewaretoken]').val()},
+                        data: JSON.stringify(itemData),
+                        success: function() {
+                            completed++;
+                            if (completed === total) {
+                                generateInvoice(jobId);
+                            }
+                        },
+                        error: function(err) {
+                            alert('Error adding item: ' + (err.responseJSON?.detail || 'Unknown error'));
+                        }
+                    });
+                }
+            });
+        }
+        
+        function generateInvoice(jobId) {
+            $.ajax({
+                url: '/api/jobs/' + jobId + '/generate_invoice/',
+                type: 'POST',
+                headers: {'X-CSRFToken': $('[name=csrfmiddlewaretoken]').val()},
+                success: function(invoice) {
+                    alert('Invoice created successfully! #' + invoice.invoice_number);
+                    window.location.href = '/api/invoices/' + invoice.id + '/export_pdf/';
+                    
+                    setTimeout(() => {
+                        document.getElementById('billingForm').reset();
+                        $('#itemsContainer').html('');
+                        updateSummary();
+                        $('#saveBillBtn').prop('disabled', false).html('<i class="fas fa-save"></i> Save & Generate Invoice');
+                        document.getElementById('jobDate').valueAsDate = new Date();
+                    }, 2000);
+                },
+                error: function(err) {
+                    alert('Error: ' + (err.responseJSON?.detail || 'Unknown error'));
+                    $('#saveBillBtn').prop('disabled', false).html('<i class="fas fa-save"></i> Save & Generate Invoice');
+                }
+            });
+        }
+    </script>
+</body>
+</html>

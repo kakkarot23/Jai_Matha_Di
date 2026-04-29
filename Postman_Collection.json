@@ -1,0 +1,447 @@
+{
+  "info": {
+    "_postman_id": "anodising-billing-api",
+    "name": "Aluminium Anodising Billing API",
+    "description": "Complete API collection for Anodising Billing System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Customers",
+      "item": [
+        {
+          "name": "List All Customers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/customers/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "customers", ""]
+            }
+          }
+        },
+        {
+          "name": "Create Customer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"ABC Company\",\n  \"phone\": \"9876543210\",\n  \"email\": \"contact@abc.com\",\n  \"address\": \"Industrial Area\",\n  \"gst_number\": \"GST123456789\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/customers/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "customers", ""]
+            }
+          }
+        },
+        {
+          "name": "Get Customer",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/customers/1/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "customers", "1", ""]
+            }
+          }
+        },
+        {
+          "name": "Update Customer",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"ABC Company Updated\",\n  \"phone\": \"9876543210\",\n  \"email\": \"new@abc.com\",\n  \"address\": \"New Address\",\n  \"gst_number\": \"GST123456789\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/customers/1/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "customers", "1", ""]
+            }
+          }
+        },
+        {
+          "name": "Delete Customer",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/customers/1/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "customers", "1", ""]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Jobs",
+      "item": [
+        {
+          "name": "List All Jobs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/jobs/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "jobs", ""]
+            }
+          }
+        },
+        {
+          "name": "Create Job",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer\": 1,\n  \"job_number\": \"JOB-2024-001\",\n  \"status\": \"draft\",\n  \"description\": \"Anodising for aluminium sheets\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/jobs/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "jobs", ""]
+            }
+          }
+        },
+        {
+          "name": "Get Job Details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/jobs/1/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "jobs", "1", ""]
+            }
+          }
+        },
+        {
+          "name": "Get Job Detailed Info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/jobs/1/detailed/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "jobs", "1", "detailed", ""]
+            }
+          }
+        },
+        {
+          "name": "Add Item to Job",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"item\": 1,\n  \"shape\": \"sheet\",\n  \"length\": 100,\n  \"width\": 50,\n  \"quantity\": 5,\n  \"anodising_type\": 1,\n  \"thickness\": 1,\n  \"color\": 1,\n  \"processes\": [1, 2]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/jobs/1/add_item/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "jobs", "1", "add_item", ""]
+            }
+          }
+        },
+        {
+          "name": "Calculate Job Costs",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/jobs/1/calculate/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "jobs", "1", "calculate", ""]
+            }
+          }
+        },
+        {
+          "name": "Mark Job Completed",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/jobs/1/mark_completed/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "jobs", "1", "mark_completed", ""]
+            }
+          }
+        },
+        {
+          "name": "Generate Invoice",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/jobs/1/generate_invoice/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "jobs", "1", "generate_invoice", ""]
+            }
+          }
+        },
+        {
+          "name": "Get Jobs Summary",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/jobs/summary/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "jobs", "summary", ""]
+            }
+          }
+        },
+        {
+          "name": "Get Pending Jobs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/jobs/pending/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "jobs", "pending", ""]
+            }
+          }
+        },
+        {
+          "name": "Get Jobs by Customer",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/jobs/by_customer/?customer_id=1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "jobs", "by_customer", ""],
+              "query": [
+                {
+                  "key": "customer_id",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Configuration",
+      "item": [
+        {
+          "name": "Anodising Types",
+          "item": [
+            {
+              "name": "List Anodising Types",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/anodising-types/",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "anodising-types", ""]
+                }
+              }
+            },
+            {
+              "name": "Create Anodising Type",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"natural\",\n  \"base_rate\": 100,\n  \"description\": \"Natural Anodising\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/anodising-types/",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "anodising-types", ""]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Thickness Levels",
+          "item": [
+            {
+              "name": "List Thickness",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/thickness/",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "thickness", ""]
+                }
+              }
+            },
+            {
+              "name": "Create Thickness",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"micron\": 15,\n  \"multiplier\": 1.2,\n  \"description\": \"Standard coating\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/thickness/",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "thickness", ""]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Colors",
+          "item": [
+            {
+              "name": "List Colors",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/colors/",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "colors", ""]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Process Charges",
+          "item": [
+            {
+              "name": "List Process Charges",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/process-charges/",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "process-charges", ""]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Invoices",
+      "item": [
+        {
+          "name": "List All Invoices",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/invoices/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "invoices", ""]
+            }
+          }
+        },
+        {
+          "name": "Get Invoice",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/invoices/1/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "invoices", "1", ""]
+            }
+          }
+        },
+        {
+          "name": "Get Pending Invoices",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/invoices/pending/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "invoices", "pending", ""]
+            }
+          }
+        },
+        {
+          "name": "Get Invoices by Customer",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/invoices/by_customer/?customer_id=1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "invoices", "by_customer", ""],
+              "query": [
+                {
+                  "key": "customer_id",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Mark Invoice as Paid",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/invoices/1/mark_paid/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "invoices", "1", "mark_paid", ""]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "type": "string"
+    }
+  ]
+}
