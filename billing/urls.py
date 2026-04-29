@@ -17,6 +17,7 @@ router.register(r'invoices', views.InvoiceViewSet, basename='invoice')
 # Frontend HTML Views
 urlpatterns = [
     path('', views.DashboardView.as_view(), name='dashboard'),
+    path('customers/new/', views.AddCustomerView.as_view(), name='add_customer'),
     path('billing/', views.BillingFormView.as_view(), name='billing_form'),
     path('jobs/', views.JobListView.as_view(), name='job_list'),
     path('jobs/<int:job_id>/', views.JobDetailView.as_view(), name='job_detail'),

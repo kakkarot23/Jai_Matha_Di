@@ -732,9 +732,9 @@
 
                 <div class="card">
                     <div class="card-header">
-                        <button type="button" class="btn btn-primary btn-sm" onclick="addCustomerModal()">
+                        <a href="/customers/new/" class="btn btn-primary btn-sm">
                             <i class="fas fa-user-plus"></i> Add Customer
-                        </button>
+                        </a>
                     </div>
                     <div class="card-body">
                         <div class="table-container">
@@ -1155,6 +1155,7 @@
                     })
                 });
                 const job = await jobRes.json();
+                currentJob = job;
                 
                 // Add items
                 document.querySelectorAll('.item-card').forEach(async (card, idx) => {
@@ -1212,6 +1213,30 @@
                 console.error('Error generating PDF:', error);
                 alert('Error generating PDF');
             }
+        }
+
+        function editJob(jobId) {
+            window.location.href = `/jobs/${jobId}/`;
+        }
+
+        async function markCompleted(jobId) {
+            try {
+                const res = await fetch(`${API_BASE}/jobs/${jobId}/mark_completed/`, { method: 'POST' });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error || 'Unable to mark job completed');
+                await loadJobs();
+                await loadDashboard();
+            } catch (error) {
+                alert(error.message || 'Unable to mark job as completed.');
+            }
+        }
+
+        function generatePDF() {
+            if (!currentJob?.id) {
+                alert('Save the bill first, then download PDF.');
+                return;
+            }
+            downloadPDF(currentJob.id);
         }
 
         // Create invoice HTML

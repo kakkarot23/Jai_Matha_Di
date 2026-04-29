@@ -461,7 +461,7 @@ class InvoiceViewSet(viewsets.ModelViewSet):
 
 # ============ Frontend HTML Views ============
 
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from django.views import View
 from django.views.decorators.http import require_http_methods
 from django.http import JsonResponse
@@ -516,6 +516,41 @@ class JobDetailView(View):
         job = get_object_or_404(Job, id=job_id)
         context = {'job': job}
         return render(request, 'job_detail.html', context)
+
+
+class AddCustomerView(View):
+    """Display and handle new customer creation form."""
+    def get(self, request):
+        return render(request, 'add_customer.html', {'success': request.GET.get('success') == '1'})
+
+    def post(self, request):
+        name = (request.POST.get('name') or '').strip()
+        phone = (request.POST.get('phone') or '').strip()
+        email = (request.POST.get('email') or '').strip()
+        gst_number = (request.POST.get('gst_number') or '').strip()
+        address = (request.POST.get('address') or '').strip()
+
+        if not name:
+            return render(request, 'add_customer.html', {
+                'error': 'Customer name is required.',
+                'form': {
+                    'name': name,
+                    'phone': phone,
+                    'email': email,
+                    'gst_number': gst_number,
+                    'address': address,
+                }
+            })
+
+        Customer.objects.create(
+            name=name,
+            phone=phone,
+            email=email,
+            gst_number=gst_number or None,
+            address=address,
+            is_active=True,
+        )
+        return redirect('/customers/new/?success=1')
 
 
 @require_http_methods(["GET"])
